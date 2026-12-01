@@ -1,5 +1,7 @@
 import Home from "@/pages/home/Home.vue";
 import { createRouter, createWebHashHistory } from "vue-router";
+import Galeria from "@/pages/galeria/Galeria.vue";
+
 
 
 export const router = createRouter({
@@ -10,6 +12,11 @@ export const router = createRouter({
       path: '/',
       name: 'home',
       component: Home
+    },
+    {
+      path: '/galeria',
+      name: 'galeria',
+      component: Galeria
     },
 
     //Meter todas las rutas aquí en medio
