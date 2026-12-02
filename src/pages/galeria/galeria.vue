@@ -40,7 +40,7 @@ const cuadroSeleccionado = ref<any>(null)
     <h1 class="text-4xl font-bold mt-6 text-center">Mis Cuadros</h1>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
-      <div v-for="cuadro in cuadrosVisibles" :key="cuadro.id" @click="cuadroSeleccionado = cuadro" class="border-2 border-black rounded-2xl p-4 shadow-lg cursor-pointer bg-white">
+      <div v-for="cuadro in cuadrosVisibles" :key="cuadro.id" @click="cuadroSeleccionado = cuadro" class="border-2 border-gray-400 rounded-2xl p-4 shadow-lg cursor-pointer bg-white hover:border-4 hover:border-red-500">
         <img :src="cuadro.imagen" class="w-full h-64 object-contain bg-stone-100 rounded-xl p-2" />
         <h3 class="font-bold mt-3 text-center">{{ cuadro.titulo }}</h3>
       </div>
