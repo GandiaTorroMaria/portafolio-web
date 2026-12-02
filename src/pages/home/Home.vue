@@ -13,6 +13,22 @@ const mostrarMenuLateral = ref(false)
 const seccionActiva = ref('inicio')
 const infoSeleccionada = ref<'formacion' | 'futuro' | null>(null)
 
+// --- CONTACTO ---
+const email = 'im13trece@gmail.com'
+const copiado = ref(false)
+
+const copiarEmail = async () => {
+  await navigator.clipboard.writeText(email)
+  copiado.value = true
+  setTimeout(() => copiado.value = false, 2000)
+}
+
+const redes = ref([
+  { id: 1, nombre: 'Instagram', usuario: '@TRETTZZE', enlace: 'https://www.instagram.com/TRETTZZE', descripcion: 'Sígueme en Instagram', icono: 'instagram' },
+  { id: 2, nombre: 'TikTok', usuario: '@TRETTZZE', enlace: 'https://www.tiktok.com/@TRETTZZE', descripcion: 'Sígueme en TikTok', icono: 'tiktok' },
+  { id: 3, nombre: 'X / Twitter', usuario: '@TRETTZZE', enlace: 'https://x.com/TRETTZZE', descripcion: 'Sígueme en X', icono: 'x' },
+])
+
 const apartados = [
   { id: 'inicio', label: 'Inicio', corto: 'Start' },
   { id: 'información', label: 'Información', corto: 'Info' },
@@ -180,8 +196,52 @@ onUnmounted(() => {
         </RouterLink>
       </section>
 
-      <section id="contacto" class="min-h-screen flex justify-center items-center">
+      <section id="contacto" class="min-h-screen flex flex-col justify-center items-center gap-6 px-4 py-16">
         <h2 class="text-4xl font-bold text-white">CONTACTO</h2>
+        <p class="text-white/90 text-center text-lg">Escríbeme por donde quieras, te contestaré lo antes posible</p>
+
+        <div class="w-full max-w-4xl">
+          <!-- Correo -->
+          <div class="border-2 border-white/40 rounded-2xl p-6 shadow-lg bg-white text-center">
+            <div class="w-16 h-16 mx-auto bg-red-100 rounded-full flex items-center justify-center">
+              <svg viewBox="0 0 24 24" class="w-8 h-8 fill-red-700"><path d="M2 4h20a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm10 11L2.5 7.5V19h19V7.5L12 15zM2.5 5L12 12.5 21.5 5h-19z"/></svg>
+            </div>
+            <h3 class="font-bold text-2xl mt-3">Correo electrónico</h3>
+            <p class="mt-2 text-lg">{{ email }}</p>
+            <div class="flex justify-center gap-3 mt-4 flex-wrap">
+              <a :href="`mailto:${email}`">
+                <Button class="bg-red-500 hover:bg-red-900 text-white">Enviar correo</Button>
+              </a>
+              <Button @click="copiarEmail" class="bg-white text-red-900 border-2 border-red-500 hover:bg-red-100">
+                {{ copiado ? '¡Copiado!' : 'Copiar correo' }}
+              </Button>
+            </div>
+          </div>
+
+          <!-- Redes -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-4">
+            <a
+              v-for="red in redes"
+              :key="red.id"
+              :href="red.enlace"
+              target="_blank"
+              class="border-2 border-white/40 rounded-2xl p-6 shadow-lg bg-white hover:border-4 hover:border-red-500 text-center block"
+            >
+              <div v-if="red.icono === 'instagram'" class="w-16 h-16 mx-auto bg-red-100 rounded-full flex items-center justify-center">
+                <svg viewBox="0 0 24 24" class="w-8 h-8" fill="none" stroke="#b91c1c" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1" fill="#b91c1c" stroke="none"/></svg>
+              </div>
+              <div v-if="red.icono === 'tiktok'" class="w-16 h-16 mx-auto bg-red-100 rounded-full flex items-center justify-center">
+                <svg viewBox="0 0 24 24" class="w-8 h-8 fill-red-700"><path d="M16.6 3c.4 2.2 1.8 3.6 4.4 3.8v3c-1.7 0-3.2-.5-4.4-1.4v6.1A5.8 5.8 0 1 1 10.8 8.7c.3 0 .7 0 1 .1v3.1a2.7 2.7 0 1 0 1.9 2.6V3h2.9z"/></svg>
+              </div>
+              <div v-if="red.icono === 'x'" class="w-16 h-16 mx-auto bg-red-100 rounded-full flex items-center justify-center">
+                <svg viewBox="0 0 24 24" class="w-7 h-7 fill-red-700"><path d="M17.5 3h3.1l-6.8 7.8L21.8 21h-6.3l-4.9-6.4L5 21H1.9l7.3-8.3L1.5 3h6.4l4.4 5.9L17.5 3zm-1.1 16.1h1.7L7 4.8H5.2l11.2 14.3z"/></svg>
+              </div>
+              <h3 class="font-bold text-xl mt-3">{{ red.nombre }}</h3>
+              <p class="mt-1 font-bold text-red-700">{{ red.usuario }}</p>
+              <p class="mt-1 text-gray-600 text-sm">{{ red.descripcion }}</p>
+            </a>
+          </div>
+        </div>
       </section>
     </div>
 
