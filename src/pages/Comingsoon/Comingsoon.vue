@@ -36,8 +36,13 @@ const cuadroSeleccionado = ref<any>(null)
 
 <template>
   <div class="p-10 max-w-6xl mx-auto">
-    <RouterLink to="/"><Button class="bg-red-500 hover:bg-red-900 text-white">Volver a Inicio</Button></RouterLink>
-    <h1 class="text-4xl font-bold mt-6 text-center">Mis Cuadros</h1>
+    <!-- Cabecera nueva igual que Coming Soon -->
+    <div class="flex flex-row justify-between items-center border-2 border-red-900 rounded-full px-6 py-4 shadow-lg mb-6">
+      <h1 class="text-xl lg:text-2xl font-bold text-red-700">MIS CUADROS</h1>
+      <RouterLink to="/" class="bg-red-500 hover:bg-red-900 text-white text-sm font-bold px-4 py-2 rounded-full">
+        Volver
+      </RouterLink>
+    </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
       <div v-for="cuadro in cuadrosVisibles" :key="cuadro.id" @click="cuadroSeleccionado = cuadro" class="border-2 border-gray-400 rounded-2xl p-4 shadow-lg cursor-pointer bg-white hover:border-4 hover:border-red-500">
@@ -46,10 +51,11 @@ const cuadroSeleccionado = ref<any>(null)
       </div>
     </div>
 
+    <!-- Paginador nuevo -->
     <div class="flex justify-center items-center gap-2 mt-10">
-      <Button @click="paginaActual--" :disabled="paginaActual === 1" class="bg-red-500 hover:bg-red-900 text-white">Anterior</Button>
-      <Button v-for="num in totalPaginas" :key="num" @click="paginaActual = num" :class="paginaActual === num ? 'bg-red-900 text-white' : 'bg-red-500 text-white hover:bg-red-900'">{{ num }}</Button>
-      <Button @click="paginaActual++" :disabled="paginaActual === totalPaginas" class="bg-red-500 hover:bg-red-900 text-white">Siguiente</Button>
+      <button @click="paginaActual--" :disabled="paginaActual === 1" class="bg-red-500 hover:bg-red-900 disabled:opacity-40 text-white text-sm font-bold px-4 py-2 rounded-full">Anterior</button>
+      <button v-for="num in totalPaginas" :key="num" @click="paginaActual = num" :class="paginaActual === num ? 'bg-red-900 text-white' : 'bg-red-500 text-white hover:bg-red-900'" class="text-sm font-bold px-4 py-2 rounded-full">{{ num }}</button>
+      <button @click="paginaActual++" :disabled="paginaActual === totalPaginas" class="bg-red-500 hover:bg-red-900 disabled:opacity-40 text-white text-sm font-bold px-4 py-2 rounded-full">Siguiente</button>
     </div>
 
     <div v-if="cuadroSeleccionado" class="fixed inset-0 bg-black/50 flex justify-center items-center p-4 z-50" @click="cuadroSeleccionado = null">

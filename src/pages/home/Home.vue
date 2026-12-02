@@ -11,6 +11,7 @@ const route = useRoute()
 const menuAbierto = ref(false)
 const mostrarMenuLateral = ref(false)
 const seccionActiva = ref('inicio')
+const infoSeleccionada = ref<'formacion' | 'futuro' | null>(null)
 
 const apartados = [
   { id: 'inicio', label: 'Inicio', corto: 'Start' },
@@ -28,8 +29,6 @@ let timeoutObserver: ReturnType<typeof setTimeout> | null = null
 const irA = async (id: string) => {
   menuAbierto.value = false
   seccionActiva.value = id
-
-  // Bloqueamos el observer mientras hacemos scroll por click
   ignorarObserver = true
   if (timeoutObserver) clearTimeout(timeoutObserver)
 
@@ -39,7 +38,6 @@ const irA = async (id: string) => {
   }
   document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
 
-  // Lo desbloqueamos cuando ya ha terminado el scroll suave
   timeoutObserver = setTimeout(() => {
     ignorarObserver = false
   }, 900)
@@ -78,14 +76,11 @@ onUnmounted(() => {
 
 <template>
   <div class="min-h-screen bg-white relative overflow-x-hidden">
-
-    <!-- MINI MENÚ LATERAL con palabras cortas -->
     <Transition name="lateral">
       <nav
         v-if="mostrarMenuLateral"
         class="hidden lg:flex fixed left-4 top-1/2 -translate-y-1/2 z-40 flex-col gap-3"
       >
-        <!-- 1er border: contenidos -->
         <div class="flex flex-col gap-2 bg-white/90 backdrop-blur border-2 border-red-900 rounded-3xl p-2 shadow-lg">
           <button
             v-for="a in apartados.slice(0, 5)"
@@ -97,8 +92,6 @@ onUnmounted(() => {
             {{ a.corto }}
           </button>
         </div>
-
-        <!-- 2º border: Contact, burbujita aparte -->
         <button
           @click="irA('contacto')"
           class="px-3 py-2.5 rounded-full text-xs font-bold border-2 shadow-lg transition-colors"
@@ -110,7 +103,6 @@ onUnmounted(() => {
     </Transition>
 
     <header class="flex flex-row justify-between items-center bg-white px-6 lg:px-10 py-4 sticky top-0 z-50 border-2 border-red-900 rounded-full m-4 shadow-lg">
-      <!-- TRETTZZE + Maria como título + subtítulo, alineados por abajo -->
       <div class="flex items-end gap-2 leading-none">
         <div class="text-xl lg:text-2xl font-bold text-gray-300 leading-none">TRETTZZE</div>
         <div class="text-sm lg:text-base font-bold text-gray-300 leading-none pb-[2px]">Maria Gandia Torró</div>
@@ -140,20 +132,28 @@ onUnmounted(() => {
     </div>
 
     <div class="bg-gradient-to-b from-white via-red-100 via-red-200 to-red-900">
-
-      <!-- TRETTZZE gigante, borde en la letra -->
       <div class="flex gap-1 lg:gap-2 px-2 lg:px-3 pt-3 lg:pt-4 h-[75vh] lg:h-[85vh]">
         <span v-for="(letra, i) in 'TRETTZZE'" :key="i" class="letra-trettzze flex-1 flex items-center justify-center text-red-500 font-black text-[14vw] lg:text-[12vw] leading-none">
           {{ letra }}
         </span>
       </div>
 
-      <section id="inicio" class="min-h-screen flex justify-center items-center">
-        <h2 class="text-4xl font-bold text-red-900">INICIO</h2>
+      <section id="inicio" class="min-h-screen flex justify-center items-center px-6 text-center">
+        <blockquote class="max-w-3xl">
+          <p class="text-2xl md:text-4xl font-bold text-red-900 leading-snug italic">
+            "El dolor y la apatía tienen tanto poder que cuando los sacas pueden provocarte una sonrisa"
+          </p>
+          <footer class="mt-4 text-lg text-red-700 font-bold">— TRETTZE</footer>
+        </blockquote>
       </section>
 
-      <section id="información" class="min-h-screen flex justify-center items-center">
+      <section id="información" class="min-h-screen flex flex-col justify-center items-center gap-6">
         <h2 class="text-4xl font-bold text-red-700">INFORMACIÓN</h2>
+        <p>Pincha para saber más sobre mí</p>
+        <div class="flex flex-col sm:flex-row gap-4">
+          <Button @click="infoSeleccionada = 'formacion'" class="bg-red-500 hover:bg-red-900">Formación</Button>
+          <Button @click="infoSeleccionada = 'futuro'" class="bg-red-500 hover:bg-red-900">Proyectos a futuro</Button>
+        </div>
       </section>
 
       <section id="galeria" class="min-h-screen flex flex-col justify-center items-center gap-6">
@@ -164,17 +164,73 @@ onUnmounted(() => {
         </RouterLink>
       </section>
 
-      <section id="libreria" class="min-h-screen flex justify-center items-center">
+      <section id="libreria" class="min-h-screen flex flex-col justify-center items-center gap-6">
         <h2 class="text-4xl font-bold text-red-100">PROYECTOS LITERARIOS</h2>
+        <p>Pincha para leer todos mis poemas</p>
+        <RouterLink to="/escritos">
+          <Button class="bg-red-500 hover:bg-red-900">Ver Poemas</Button>
+        </RouterLink>
       </section>
 
-      <section id="cooking" class="min-h-screen flex justify-center items-center">
+      <section id="cooking" class="min-h-screen flex flex-col justify-center items-center gap-6">
         <h2 class="text-4xl font-bold text-red-50">EN DESARROLLO</h2>
+        <p>Pincha para ver los proyectos en desarrollo</p>
+        <RouterLink to="/comingsoon">
+          <Button class="bg-red-500 hover:bg-red-900">Ver Coming Soon</Button>
+        </RouterLink>
       </section>
 
       <section id="contacto" class="min-h-screen flex justify-center items-center">
         <h2 class="text-4xl font-bold text-white">CONTACTO</h2>
       </section>
+    </div>
+
+    <!-- Desplegable de Información -->
+    <div v-if="infoSeleccionada" class="fixed inset-0 bg-black/50 flex justify-center items-center p-4 z-50" @click="infoSeleccionada = null">
+      <div class="bg-white rounded-3xl p-8 max-w-2xl w-full max-h-[90vh] overflow-y-auto border-2 border-red-900" @click.stop>
+        <div class="flex justify-between items-start gap-4">
+          <h2 class="text-3xl font-bold text-red-900">
+            {{ infoSeleccionada === 'formacion' ? 'Formación' : 'Proyectos a futuro' }}
+          </h2>
+          <Button @click="infoSeleccionada = null" class="bg-red-500 hover:bg-red-900 text-white shrink-0">X Salir</Button>
+        </div>
+
+        <div v-if="infoSeleccionada === 'formacion'" class="mt-6 whitespace-pre-line text-lg leading-relaxed">
+          Estudiante de 4º de Bellas Artes en la Universidad Politécnica de Valencia.
+        </div>
+
+        <div v-if="infoSeleccionada === 'futuro'" class="mt-6 space-y-6 text-lg leading-relaxed">
+          <!-- Cómic -->
+          <div>
+            <h3 class="font-bold text-red-900 text-xl">Cómic</h3>
+            <ul class="list-disc pl-6 mt-2 space-y-1">
+              <li>X-13</li>
+            </ul>
+          </div>
+
+          <!-- Poemarios -->
+          <div>
+            <h3 class="font-bold text-red-900 text-xl">Poemarios</h3>
+            <ul class="list-disc pl-6 mt-2 space-y-1">
+              <li>Poemes des de dins</li>
+              <li>Estimar a la valenciana</li>
+              <li>La existencia como dolor y su superación</li>
+            </ul>
+          </div>
+
+          <!-- Libros -->
+          <div>
+            <h3 class="font-bold text-red-900 text-xl">Libros</h3>
+            <ul class="list-disc pl-6 mt-2 space-y-1">
+              <li>El misteri d'Aiguafreda</li>
+              <li>Agent T</li>
+              <li>Coses de xiquets i no tant xiquets</li>
+              <li>Solsticio</li>
+              <li>Los secretos de un alma</li>
+            </ul>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </template>

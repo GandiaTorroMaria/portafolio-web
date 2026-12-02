@@ -46,10 +46,11 @@ const cuadroSeleccionado = ref<any>(null)
       </div>
     </div>
 
+    <!-- Paginador nuevo -->
     <div class="flex justify-center items-center gap-2 mt-10">
-      <Button @click="paginaActual--" :disabled="paginaActual === 1" class="bg-red-500 hover:bg-red-900 text-white">Anterior</Button>
-      <Button v-for="num in totalPaginas" :key="num" @click="paginaActual = num" :class="paginaActual === num ? 'bg-red-900 text-white' : 'bg-red-500 text-white hover:bg-red-900'">{{ num }}</Button>
-      <Button @click="paginaActual++" :disabled="paginaActual === totalPaginas" class="bg-red-500 hover:bg-red-900 text-white">Siguiente</Button>
+      <button @click="paginaActual--" :disabled="paginaActual === 1" class="bg-red-500 hover:bg-red-900 disabled:opacity-40 text-white text-sm font-bold px-4 py-2 rounded-full">Anterior</button>
+      <button v-for="num in totalPaginas" :key="num" @click="paginaActual = num" :class="paginaActual === num ? 'bg-red-900 text-white' : 'bg-red-500 text-white hover:bg-red-900'" class="text-sm font-bold px-4 py-2 rounded-full">{{ num }}</button>
+      <button @click="paginaActual++" :disabled="paginaActual === totalPaginas" class="bg-red-500 hover:bg-red-900 disabled:opacity-40 text-white text-sm font-bold px-4 py-2 rounded-full">Siguiente</button>
     </div>
 
     <div v-if="cuadroSeleccionado" class="fixed inset-0 bg-black/50 flex justify-center items-center p-4 z-50" @click="cuadroSeleccionado = null">
