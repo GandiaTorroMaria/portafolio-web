@@ -1,29 +1,37 @@
 
 
-import Home from "@/pages/home/Home.vue";
-import { createRouter, createWebHistory } from "vue-router";
-import Galeria from "@/pages/galeria/Galeria.vue";
+import { createRouter, createWebHistory } from 'vue-router'
 
-export const router = createRouter({
+const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
-
   routes: [
     {
       path: '/',
       name: 'home',
-      component: Home
+      component: () => import('../pages/home/Home.vue'),
     },
     {
       path: '/galeria',
       name: 'galeria',
-      component: Galeria
+      component: () => import('../pages/galeria/Galeria.vue'),
     },
-
-    //Meter todas las rutas aquí en medio
-
     {
-      path: '/:patchMatch(.*)',
-      redirect: '/'
+      path: '/comingsoon',
+      name: 'comingsoon',
+      component: () => import('../pages/Comingsoon/Comingsoon.vue'),
+    },
+    {
+      path: '/escritos',
+      name: 'escritos',
+      component: () => import('../pages/Escritos/Escritos.vue'),
+    },
+  ],
+  scrollBehavior(to) {
+    if (to.hash) {
+      return { el: to.hash, behavior: 'smooth' }
     }
-  ]
+    return { top: 0 }
+  },
 })
+
+export default router
